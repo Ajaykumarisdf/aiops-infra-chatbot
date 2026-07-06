@@ -1,0 +1,21 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# terraform.tfvars.example
+# Copy this file to terraform.tfvars and fill in your values
+# ──────────────────────────────────────────────────────────────────────────────
+
+aws_region   = "us-east-1"
+project_name = "aiops-infra-chatbot"
+environment  = "dev"
+
+# RDS
+db_username = "aiops_admin"
+db_password = "YourSecurePassword123!"   # CHANGE THIS!
+
+# Bedrock
+bedrock_model_id = "anthropic.claude-3-haiku-20240307-v1:0"
+
+# Grafana
+grafana_admin_password = "AIOps@Admin2024"  # CHANGE THIS!
+
+# Monitoring (optional — leave empty to skip email alerts)
+alert_email = ""

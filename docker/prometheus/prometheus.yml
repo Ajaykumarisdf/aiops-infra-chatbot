@@ -1,0 +1,39 @@
+# Prometheus Configuration for AIOps Infrastructure Chatbot
+# Scrape config for self-monitoring and application metrics
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+
+# Alertmanager configuration (optional)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: []
+
+# Scrape configurations
+scrape_configs:
+  # Self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          service: "prometheus"
+
+  # Node exporter (if running)
+  - job_name: "node-exporter"
+    static_configs:
+      - targets: ["localhost:9100"]
+        labels:
+          service: "node-exporter"
+    scrape_interval: 30s
+
+  # Application metrics endpoint (if exposed)
+  - job_name: "aiops-chatbot"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:8080"]
+        labels:
+          service: "aiops-chatbot"
+    scrape_interval: 30s
